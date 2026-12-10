@@ -1354,13 +1354,10 @@ select.form-input {
 <i class="fa-solid fa-lightbulb"></i> Project Inquiry
                 </button>
 </div>
-<form action="https://formsubmit.co/mahekbajpai24@gmail.com" id="contactForm" method="POST">
-<!-- FormSubmit config -->
-<input id="formSubject" name="_subject" type="hidden" value="New message from Portfolio - Contact"/>
-<input name="_captcha" type="hidden" value="false"/>
-<input name="_template" type="hidden" value="table"/>
-<input name="_next" type="hidden" value="https://mahek-bajpai.vercel.app/#contact?sent=1"/>
+<form action="/api/contact" id="contactForm" method="POST">
+<!-- Contact form is handled by the site's Vercel API endpoint. -->
 <input id="formTypeField" name="form_type" type="hidden" value="Contact"/>
+<input name="_gotcha" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0;"/>
 <div style="display:grid; grid-template-columns: 1fr 1fr; gap:16px; margin-bottom:16px;">
 <div class="form-group">
 <label for="name">Your Name *</label>
@@ -1395,10 +1392,13 @@ select.form-input {
 <span id="submitText">Send Message</span>
 </button>
 </form>
-<div id="formSuccess" style="display:none; text-align:center; padding:30px 10px;">
+<div id="formSuccess" role="status" aria-live="polite" style="display:none; text-align:center; padding:30px 10px;">
 <div style="font-size:42px; color:var(--primary); margin-bottom:12px;"><i class="fa-solid fa-circle-check"></i></div>
 <h3 style="margin-bottom:8px;">Message Sent Successfully</h3>
 <p style="color:var(--text-dim);">Thanks for reaching out. I'll get back to you soon.</p>
+</div>
+<div id="formError" role="alert" aria-live="assertive" style="display:none; text-align:center; padding:18px 10px; color:#fca5a5;">
+<p>Sorry, your message could not be sent. Please try again or contact me directly by email.</p>
 </div>
 <div style="margin-top:28px; padding-top:20px; border-top:1px solid var(--card-border); text-align:center;">
 <p style="color:var(--text-dim); font-size:13px; margin-bottom:14px;">Or connect directly</p>
@@ -1651,6 +1651,21 @@ select.form-input {
                 modal.style.display = 'none';
             }
         }
+    </script>
+    <script>
+        // Show the appropriate result after the contact API redirects back to this page.
+        const contactResult = new URLSearchParams(window.location.search).get('sent');
+        const contactForm = document.getElementById('contactForm');
+        const formSuccess = document.getElementById('formSuccess');
+        const formError = document.getElementById('formError');
+
+        if (contactResult === '1' && contactForm && formSuccess) {
+            contactForm.style.display = 'none';
+            formSuccess.style.display = 'block';
+        } else if (contactResult === '0' && formError) {
+            formError.style.display = 'block';
+        }
+
     </script>
 
 
